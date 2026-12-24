@@ -1,6 +1,6 @@
 # calorieコマンド
 
-![test](https://github.com/Yuga-Nagatomo/robosys2026/actions/workflows/test.yml/badge.svg)
+[![test](https://github.com/Yuga-Nagatomo/robosys2026/actions/workflows/test.yml/badge.svg)](https://github.com/Yuga-Nagatomo/robosys2026/actions/workflows/test.yml)
 
 ## 概要
 
@@ -8,7 +8,8 @@
 
 料理名の一部を入力すると、その文字列を含む登録済みの料理を検索できます。
 
-複数行の入力にも対応しており、1行ごとに別々の料理名として検索します。
+また、複数行の入力にも対応しており、1行ごとに別々の料理名として検索します。
+
 ## 必要なソフトウェア
 
 - Python 3
@@ -31,6 +32,8 @@ $ chmod +x calorie
 
 ## 使用方法
 
+### 1. 料理名を入力して検索
+
 料理名を標準入力から入力します。
 
 ```bash
@@ -48,24 +51,30 @@ $ echo "ラーメン" | ./calorie
 
 料理名の一部でも検索できます。
 
-複数の料理名を入力する場合は、1行ずつ入力します。
+### 2. 複数の料理名を検索
 
+複数の料理名を検索する場合は、1行ずつ入力します。
+
+```bash
 $ ./calorie << EOF
 ラーメン
 カレー
 牛丼
 EOF
+```
 
 実行結果：
 
+```text
 醤油ラーメン,470
 味噌ラーメン,550
 豚骨ラーメン,600
 塩ラーメン,450
 カレーライス,750
 牛丼,700
+```
 
-料理名の一部でも検索できます。空行は無視されます。
+空行は無視されます。
 
 ## 機能
 
