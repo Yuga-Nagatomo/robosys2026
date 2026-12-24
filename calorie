@@ -40,26 +40,40 @@ FOODS = {
 
 
 def main():
-    keyword = sys.stdin.read().strip()
+    has_input = False
+    has_error = False
 
-    if not keyword:
+    for line in sys.stdin:
+        keyword = line.strip()
+
+        if not keyword:
+            continue
+
+        has_input = True
+        results = []
+
+        for name, calories in FOODS.items():
+            if keyword in name:
+                results.append((name, calories))
+
+        if not results:
+            print(
+                f"該当する料理が見つかりません: {keyword}",
+                file=sys.stderr
+            )
+            has_error = True
+            continue
+
+        for name, calories in results:
+            print(f"{name},{calories}")
+
+    if not has_input:
         print("料理名を入力してください。", file=sys.stderr)
         sys.exit(1)
 
-    results = []
-
-    for name, calories in FOODS.items():
-        if keyword in name:
-            results.append((name, calories))
-
-    if not results:
-        print("該当する料理が見つかりません。", file=sys.stderr)
+    if has_error:
         sys.exit(1)
-
-    for name, calories in results:
-        print(f"{name},{calories}")
 
 
 if __name__ == "__main__":
     main()
-
